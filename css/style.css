@@ -1,0 +1,210 @@
+/* css/style.css - improved */
+:root{
+  --accent:#2b7cff;
+  --muted:#666;
+  --bg:#f4f7fb;
+  --card:#fff;
+  --foot-bg:#0b1b2d;
+  --foot-color:#dfeeff;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0;background:var(--bg);color:#222;display:flex;flex-direction:column;min-height:100vh}
+.site-shell{display:flex;flex-direction:column;min-height:100vh}
+.container{max-width:1000px;margin:20px auto;padding:0 16px;flex:1}
+.topbar{background:var(--card);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto;padding:12px 16px}
+.brand{font-weight:800;color:var(--accent);text-decoration:none;font-size:1.2rem}
+.main-nav a{margin-left:12px;text-decoration:none;color:#333}
+.nav-user{font-weight:600}
+.card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 8px 20px rgba(11,118,239,.04);margin-bottom:16px}
+.car-row{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+.car-row .left{flex:0 0 30%}
+.car-row .left img{width:100%;border-radius:8px;display:block}
+.car-row .right{flex:1}
+.small{color:var(--muted);font-size:.9rem}
+button{background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:8px;cursor:pointer}
+
+/* footer */
+.sitefoot{background:var(--foot-bg);color:var(--foot-color);padding:24px 0;margin-top:auto}
+.sitefoot .wrap{display:flex;justify-content:space-between;align-items:flex-start;max-width:1000px;margin:0 auto;padding:0 16px}
+.foot-grid h4{margin:0 0 8px 0}
+.foot-left p,.foot-right p{margin:4px 0;color:var(--foot-color)}
+.foot-right button{background:#ffb84d;color:#1e1e1e}
+
+/* form grid for login/signup/profile */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+.form-grid input[readonly]{background:#f1f1f1}
+.form-grid label{font-weight:600}
+.form-grid > div{margin-bottom:8px}
+@media(max-width:720px){
+  .form-grid{grid-template-columns:1fr}
+  .car-row{flex-direction:column}
+  .car-row .left{flex-basis:100%}
+}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day-box{background:#fff;padding:8px;border-radius:8px;min-height:80px}
+.booking-pill{display:block;padding:4px 6px;border-radius:6px;margin-top:6px;font-size:.85rem}
+.status-pending{background:#fff3cd;border:1px solid #ffeeba}
+.status-approved{background:#d4edda;border:1px solid #c3e6cb}
+.status-cancelled{background:#f8d7da;border:1px solid #f5c6cb}
+
+
+
+/* ===== small additions: logo left + homepage hero ===== */
+
+/* place logo left of brand text */
+.brand-wrap { display:flex; align-items:center; gap:10px; }
+.nav-logo { height:36px; width:auto; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,.08); }
+
+/* HERO background only on homepage */
+.hero-bg {
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  padding: 48px 20px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(8,20,34,0.45), rgba(8,20,34,0.25));
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+/* responsive tweaks */
+@media(max-width:720px){
+  .nav-logo { height:28px; }
+  .hero-bg { padding: 28px 14px; }
+}
+
+
+
+
+
+/* ===== hero adjustments: show image and two translucent boxes (index only) ===== */
+
+.hero-bg {
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  padding: 48px 0;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  color: #fff; /* default text on translucent dark boxes */
+}
+
+/* a very subtle full-area overlay to increase readability but keep image visible */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.06));
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+/* container to keep inner content width aligned with rest of site */
+.container-hero {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+  position: relative; /* above overlay */
+  z-index: 2;
+}
+
+/* two-column layout for the hero's internal boxes */
+.hero-grid {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+/* translucent boxes that let the image show through */
+.hero-box {
+  flex: 1;
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+/* left box: slightly lighter translucent dark */
+.hero-box-left {
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+}
+
+/* right box: a touch lighter so it contrasts slightly (white-ish translucency) */
+.hero-box-right {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+}
+
+/* ensure buttons inside hero remain visible */
+.hero-box button { background: #ffb84d; color: #1e1e1e; border: none; padding: 10px 14px; border-radius:8px; cursor:pointer; }
+
+/* responsive: stack boxes on small screens */
+@media (max-width: 760px) {
+  .hero-grid { flex-direction: column; }
+  .hero-box { padding: 16px; }
+}
+
+
+
+
+
+
+
+
+/* ===== force white text only inside the homepage hero ===== */
+.hero-bg,
+.hero-bg * {
+  color: #ffffff !important;       /* make everything white inside hero */
+}
+
+/* keep semi-transparent right box readable but still translucent */
+.hero-box-right {
+  background: rgba(255,255,255,0.08) !important;
+}
+
+/* links inside hero should be white (but keep button styling intact) */
+.hero-bg a { color: #dfdfdf !important; text-decoration: underline; }
+
+/* ensure small paragraphs are white too */
+.hero-bg .small { color: #cbcaca !important; }
+
+/* keep hero buttons styled (override not to turn white text to white-on-white) */
+.hero-bg .hero-box button { color: #1e1e1e !important; }
+
+
+
+
+
+/* stronger hero darkening so text is easy to read (index only) */
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.60); /* change 0.60 to 0.45/0.7 etc to tweak darkness */
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ensure overlay + boxes remain above the dark layer */
+.hero-overlay { /* keep subtle gradient if present, but ensure it sits above the dark layer */
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.06));
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* content should be above both background layers */
+.container-hero, .hero-content, .hero-box { position: relative; z-index: 3; }
